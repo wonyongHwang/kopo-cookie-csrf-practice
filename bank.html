@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>Cookie 실습</title>
+<h1>가상 서비스 · 숫자 카운터</h1>
+<p>실제 계정 및 금융 데이터가 없는 로컬 실습입니다.</p>
+<label>SameSite <select id="site"><option>Lax</option><option>Strict</option></select></label>
+<label><input id="httpOnly" type="checkbox" checked> HttpOnly</label>
+<button id="login">실습 로그인 (0으로 시작)</button>
+<button id="logout">로그아웃</button><hr>
+<button id="cookie">document.cookie 확인</button>
+<button id="count">카운터 조회</button>
+<button id="add">정상 POST로 +1</button>
+<pre id="out">로그인부터 진행하세요.</pre>
+<p><a href="http://localhost:4000" target="_blank" rel="noopener">외부 실습 사이트 열기</a></p>
+<script>
+const $ = id => document.getElementById(id);
+async function call(url, method = 'GET') {
+  const res = await fetch(url, { method });
+  $('out').textContent = res.status + ' ' + await res.text();
+}
+$('login').onclick = () => call('/login?site=' + $('site').value + '&httpOnly=' + $('httpOnly').checked, 'POST');
+$('logout').onclick = () => call('/logout', 'POST');
+$('cookie').onclick = () => { $('out').textContent = document.cookie || '(읽을 수 있는 쿠키 없음)'; };
+$('count').onclick = () => call('/api/count');
+$('add').onclick = () => call('/api/add', 'POST');
+</script></html>
